@@ -3,7 +3,7 @@
 A static page with no build step.
 
 - `index.html`: the page and every entry in the log
-- `style.css`: how it looks, in light and dark
+- `style.css`: how it looks
 - `tabs.js`: the All / Experience / Projects / Research tabs and their animation
 - `blackhole/`: the picture beside the page (`main.js` says what each file does)
 

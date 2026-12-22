@@ -1,6 +1,6 @@
 :root {
-  --bg: #f5f4ef; --fg: #000; --muted: #4c4c4c; --line: #abafb4; --dot: #01030d; --hover: #ebeae5;
-  --box: #fff; --soft: rgb(255 255 255 / .6); --soft-line: #aeada5; --soft-hover: #9a9888;
+  --bg: #111213; --fg: #d6d6d6; --muted: #8e8e8e; --line: #36373a; --dot: #d6d6d6; --hover: #1b1c1e;
+  --box: #1a1b1d; --soft: rgb(26 27 29 / .6); --soft-line: #37383b; --soft-hover: #5a5b5f;
   --serif: Charter, "Bitstream Charter", Georgia, serif;
 
   /* motion: what tabs.js animates with, so the whole page moves the same way */
@@ -8,12 +8,6 @@
   --move: .5s; /* anything that travels */
   --spring: linear(0, 0.026, 0.091, 0.179, 0.278, 0.379, 0.478, 0.569, 0.652, 0.724, 0.786, 0.837, 0.88, 0.915, 0.942, 0.963, 0.979, 0.991, 0.999, 1.005, 1.008, 1.01, 1.011, 1.011, 1.01, 1.01, 1.009, 1.007, 1.006, 1.005, 1.004, 1.003, 1.003, 1.002, 1.002, 1.001, 1); /* quick start, soft settle */
   --out: cubic-bezier(.2, .7, .2, 1);
-}
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg: #111213; --fg: #d6d6d6; --muted: #8e8e8e; --line: #36373a; --dot: #d6d6d6; --hover: #1b1c1e;
-    --box: #1a1b1d; --soft: rgb(26 27 29 / .6); --soft-line: #37383b; --soft-hover: #5a5b5f;
-  }
 }
 body {
   margin: 0; padding: 48px;
@@ -71,10 +65,10 @@ li p { margin: 0; }
 [data-kind="experience"] .e, [data-kind="research"] .e { gap: 8px; border: 1px solid; transition: all .15s cubic-bezier(.4, 0, .2, 1); }
 [data-kind="experience"] .t > a, [data-kind="research"] .t > a { line-height: 20px; }
 [data-kind="experience"]::before, [data-kind="research"]::before { top: 16px; }
-/* experience: white box, black border, hard shadow that grows on hover */
+/* experience: solid box, bright border, hard shadow that grows on hover */
 [data-kind="experience"] .e { background: var(--box); border-color: var(--fg); box-shadow: 3px 3px 0 var(--fg); }
 [data-kind="experience"] .e:hover { box-shadow: 5px 5px 0 var(--fg); }
-/* research: faint box, pale border, no shadow until hover */
+/* research: faint box, dim border, no shadow until hover */
 [data-kind="research"] .e { background: var(--soft); border-color: var(--soft-line); }
 [data-kind="research"] .e:hover { background: var(--box); border-color: var(--soft-hover); box-shadow: 3px 3px 0 var(--soft-hover); }
 
@@ -94,10 +88,4 @@ footer small { color: var(--muted); font: 12px/16px ui-monospace, SFMono-Regular
 @media (min-width: 1000px) {
   #side { display: block; position: fixed; top: 0; right: 0; bottom: 0; left: 672px; pointer-events: none; }
   #side canvas { display: block; width: 100%; height: 100%; }
-}
-@media (min-width: 1000px) and (prefers-color-scheme: light) {
-  /* on the light page the picture sits in a square frame like the experience boxes (.on is set once it can be drawn) */
-  #side.on { top: 48px; right: 48px; bottom: auto; left: auto; width: min(100vw - 720px, 100vh - 96px, 520px); aspect-ratio: 1; overflow: hidden; background: #111213;
-    border: 1px solid var(--fg); border-radius: 2px; box-shadow: 3px 3px 0 var(--fg); }
-  #side.on canvas { position: absolute; inset: 0; }
 }

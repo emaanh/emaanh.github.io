@@ -135,12 +135,11 @@ export function createRenderer(canvas) {
   }
 
   // Draws the picture onto the canvas, as it was last bent, with the gas where it has got to on its orbits (clock).
-  // Its black is given the colour of what it lies on (back), and unless it is in a frame of its own (framed)
-  // it fades out towards the text.
-  function paint(clock, { back, framed }) {
+  // Its black is given the colour of the page (back), and it fades out towards the text.
+  function paint(clock, back) {
     const glowing = chain.up[0], canvasItself = { w: size.w, h: size.h, buffer: null };
     // zoomed in, the disk thins away towards the text over a share of that distance that grows with the zoom (none at the start)
-    const thin = framed ? 0 : THIN * ease(clamp(drawn.near / 0.7, 0, 1));
+    const thin = THIN * ease(clamp(drawn.near / 0.7, 0, 1));
     pass(programs.frame, canvasItself, { uA: full.images[0], uB: full.images[1], uC: full.images[2], uNoise: noise, uGlow: glowing.images[0] }, {
       uStar: size.scale,   // how large a star is drawn: about one pixel of the page
       uLayer: LAYER * 0.8 * range(drawn.near) / (view.F * THICK),   // how much of the layers one pixel takes in, about where the disk is nearest
@@ -149,7 +148,6 @@ export function createRenderer(canvas) {
       uSky: exact ? 1 / (view.F * view.F) : 0,
       uGlowSize: [glowing.w, glowing.h], uStep: chain.step,
       ...place(drawn), uTime: clock, uSpin: SPIN, ...tilt(drawn.lift),
-      uFade: framed ? 0 : view.cx,   // how far the hole is from the side by the text (nothing, when the picture has a frame of its own)
       uThin: [thin ? 1 - 0.05 * thin : 0, 1 - thin],
       uBack: back
     });

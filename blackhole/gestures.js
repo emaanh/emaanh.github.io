@@ -42,6 +42,11 @@ export function watchGestures(side, motion, { over, radius, go }) {
   });
 
   side.addEventListener('pointermove', (e) => {
+    if (held && e.pointerId === held.id && e.pointerType === 'mouse' && !e.buttons) {
+      // the button came up without the page being told (a menu was open over it, say): let go now
+      release(e);
+      try { side.releasePointerCapture(e.pointerId); } catch (err) {}
+    }
     if (!held) { hover = over(e); side.style.cursor = hover ? 'grab' : ''; return; }
     if (pinch) {
       // the picture grows and shrinks with the distance between the two fingers

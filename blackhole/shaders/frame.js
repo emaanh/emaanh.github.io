@@ -5,7 +5,7 @@ import { DISK } from './disk.js';
 export const FRAME = /* glsl */ `#version 300 es
 precision highp float;
 uniform sampler2D uA, uB, uC, uNoise, uGlow;
-uniform vec2 uGlowSize, uThin; uniform float uTime, uSpin, uLayer, uFade, uStep, uStar, uSky; uniform vec3 uBack;
+uniform vec2 uGlowSize, uThin; uniform float uTime, uSpin, uLayer, uStep, uStar, uSky; uniform vec3 uBack;
 out vec4 o;
 ${DISK}
 const float LAYER = ${LAYER.toFixed(3)};
@@ -111,7 +111,7 @@ void main() {
   // no edge on the way. So everything that lifts the sky (the haze, the grain on it, the stars) dies away in
   // rings round the hole, as the glow of a light does, and is gone before the side by the text.
   // (out: how far this spot is from the hole, as a share of the way from the hole to that side)
-  float out_ = uFade > 0.0 ? length(gl_FragCoord.xy - uCentre) / uFade : 0.0;
+  float out_ = length(gl_FragCoord.xy - uCentre) / uCentre.x;
   float sky = 1.0 - smoothstep(0.5, 0.97, out_); sky *= sky * sky;
   if (a.x == 0.0 && a.z == 0.0 && b.z > 0.5 && out_ < 0.97) {   // (a great many faint ones, and a few bright ones)
     vec3 far = stars(point, px, py, 130.0, 0.36, 0.09, 1.6, 0.0) + stars(point, px, py, 24.0, 0.6, 1.6, 12.0, 0.045);
