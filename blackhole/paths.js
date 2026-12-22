@@ -96,7 +96,7 @@ function build() {
   // the places along its path
   function places({ h, end, turns, whole }, start) {
     for (let j = 0; j < COLS; j++) {
-      let at = whole * j / (COLS - 1);
+      let at = Math.min(whole, whole * j / (COLS - 1));   // (rounding can carry the last place a hair past the end of the path)
       const back = at > turns;
       if (back) at = whole - at;   // (on its way out again: the mirror image of its way in)
       const k = Math.min(end, Math.floor(at / h));
